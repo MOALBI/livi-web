@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Livi Solutions — Modern websites, automations, and digital systems that grow your business."
+    />
+    <title>Livi Solutions</title>
+    <!-- Avoid white flash before bundled CSS/JS load (do not size #root — can break React layout) -->
+    <style>
+      html {
+        min-height: 100%;
+      }
+      body {
+        margin: 0;
+        min-height: 100%;
+        background-color: #e0f2fe;
+        color: #0f172a;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Dev entry only. For file:// open dist/index.html after `npm run build` (see inline script below). -->
+    <script>
+      (function () {
+        if (location.protocol !== 'file:') return
+        var href = location.href.toLowerCase()
+        if (href.indexOf('/dist/') !== -1 || href.indexOf('\\dist\\') !== -1) return
+        var d = document.createElement('div')
+        d.setAttribute('role', 'alert')
+        d.style.cssText =
+          'font-family:system-ui,Segoe UI,sans-serif;padding:1rem 1.25rem;margin:1rem auto;max-width:38rem;background:#0c4a6e;color:#e0f2fe;border-radius:10px;border:1px solid #38bdf8;line-height:1.55;font-size:14px'
+        d.innerHTML =
+          '<strong>לא לפתוח את הקובץ הזה ישירות מהדיסק.</strong> הקובץ בשורש מיועד ל־Vite בלבד.<br><br>' +
+          '<strong>פיתוח:</strong> הריצי <code style="background:#0369a1;padding:2px 6px;border-radius:4px">npm run dev</code> ואז <code style="background:#0369a1;padding:2px 6px;border-radius:4px">http://localhost:5173</code><br><br>' +
+          '<strong>פתיחה מקומית (כפול־קליק):</strong> הריצי <code style="background:#0369a1;padding:2px 6px;border-radius:4px">npm run build</code>, ואז פתחי רק את <code style="background:#0369a1;padding:2px 6px;border-radius:4px">dist/index.html</code> (בערך 240 KB), לא את הקובץ הקטן כאן.<br><br>' +
+          '<small style="opacity:.9">EN: Root index.html is dev-only. After <code>npm run build</code>, open <code>dist/index.html</code> or run <code>npm run build:open</code>.</small>'
+        document.body.insertBefore(d, document.body.firstChild)
+      })()
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

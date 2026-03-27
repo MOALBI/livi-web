@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  /* Light fallback while video loads (matches overall bright UI) */
+  background-color: #e0f2fe;
+  color: #0f172a;
+}
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  /* ודאי שאין כאן background-color אטום שיסתיר את הוידאו */
+}
+/* Stacking context so #video-container (z-index: -1) stays above the canvas, below main UI */
+#root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+}
+
+/* Full-screen ocean video: sits behind all page content (see App wrapper z-10) */
+#video-container {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#video-container video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+}
+
+/* Semi-transparent overlay — improves text readability over the video */
+#video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(240, 249, 255, 0.06) 40%,
+    rgba(15, 23, 42, 0.07) 78%,
+    rgba(15, 23, 42, 0.12) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #video-container video {
+    display: none !important;
+  }
+
+  #video-overlay {
+    display: none !important;
+  }
+
+  #video-container {
+    background: linear-gradient(165deg, #7dd3fc 0%, #bae6fd 38%, #e0f2fe 72%, #f0f9ff 100%);
+  }
+}
+
+/* iOS-style frosted glass panels */
+.glass-card {
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 10px 40px rgba(15, 23, 42, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  backdrop-filter: saturate(200%) blur(22px);
+  -webkit-backdrop-filter: saturate(200%) blur(22px);
+}
+
+.glass-card-strong {
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 12px 48px rgba(15, 23, 42, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  backdrop-filter: saturate(200%) blur(28px);
+  -webkit-backdrop-filter: saturate(200%) blur(28px);
+}
+
+/* Inner tiles inside a glass panel */
+.glass-inner {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Floating WhatsApp button */
+.floating-whatsapp {
+  position: fixed;
+  inset-inline-end: 1.5rem;
+  inset-block-end: 1.5rem;
+  z-index: 40;
+}
+
+@media (max-width: 640px) {
+  .floating-whatsapp {
+    inset-inline-end: 1rem;
+    inset-block-end: 1rem;
+  }
+}
